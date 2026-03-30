@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klanttevredenheidsonderzoek</title>
+    <style>
+        /* Basis styling */
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            color: #333;
+        }
+
+        /* Header met de rode balk uit het screenshot */
+        header {
+            text-align: left;
+            padding: 10px 20px;
+        }
+
+        .logo {
+            font-size: 35px;
+            font-weight: bold;
+            color: #ffbc0d; /* De bekende gele kleur */
+            margin-bottom: 10px;
+        }
+
+        .red-bar {
+            height: 5px;
+            background-color: #db0007; /* De rode lijn */
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        /* Container voor de inhoud */
+        .content-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        /* Styling voor de vragen */
+        .survey-box {
+            text-align: left;
+            border: 1px solid #e1e1e1;
+            padding: 30px;
+            border-radius: 4px;
+        }
+
+        h2 {
+            font-size: 20px;
+            margin-top: 0;
+        }
+
+        .question {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 10px 0;
+            cursor: pointer;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            resize: vertical;
+        }
+
+        button {
+            background-color: #333;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #000;
+        }
+
+        /* De bedanktekst uit jouw afbeelding */
+        #thank-you-page {
+            display: none;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-top: 20px;
+            color: #222;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">M</div>
+        <div class="red-bar"></div>
+    </header>
+
+    <div class="content-container">
+        
+        <div id="survey-form" class="survey-box">
+            <h2>Klantfeedback</h2>
+            <div class="question">
+                <p><strong>Hoe was uw ervaring tijdens uw laatste bezoek?</strong></p>
+                <label><input type="radio" name="score" value="5"> Uitstekend</label>
+                <label><input type="radio" name="score" value="4"> Goed</label>
+                <label><input type="radio" name="score" value="3"> Gemiddeld</label>
+                <label><input type="radio" name="score" value="2"> Matig</label>
+            </div>
+
+            <div class="question">
+                <p><strong>Heeft u nog aanvullende opmerkingen?</strong></p>
+                <textarea rows="4" placeholder="Typ hier uw bericht..."></textarea>
+            </div>
+
+            <button type="button" onclick="submitFeedback()">Verzenden</button>
+        </div>
+
+        <div id="thank-you-page">
+            <p>
+                Hartelijk dank voor uw feedback en blij te vernemen dat u genoten heeft van uw bezoek. 
+                Wij kijken ernaar uit u opnieuw te mogen verwelkomen.
+            </p>
+        </div>
+
+    </div>
+
+    <script>
+        function submitFeedback() {
+            // Verberg het formulier
+            document.getElementById('survey-form').style.display = 'none';
+            // Toon de bedankpagina
+            document.getElementById('thank-you-page').style.display = 'block';
+            
+            // Scroll naar boven voor de juiste weergave
+            window.scrollTo(0, 0);
+        }
+    </script>
+
+</body>
+</html>
